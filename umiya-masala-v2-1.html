@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<title>Umiya Masala 🌶️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --r:#c0392b;--r2:#e74c3c;--o:#e67e22;--o2:#f39c12;
+  --g:#27ae60;--b:#2980b9;--pur:#8e44ad;
+  --bg:#fdf6f0;--white:#fff;--gray:#7f8c8d;
+  --border:#f0d0c0;--light:#fff9f5;
+  --lila:#9b59b6;--vadri:#27ae60;--lal:#c0392b;--gulabi:#e91e8c;
+}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);}
+#app{display:flex;flex-direction:column;height:100vh;max-width:540px;margin:0 auto;box-shadow:0 0 30px rgba(0,0,0,0.12);}
+.screen{display:none;flex-direction:column;height:100%;overflow:hidden;}
+.screen.active{display:flex;}
+.center-sc{align-items:center;justify-content:center;padding:24px;background:var(--bg);overflow-y:auto;}
+.hdr{background:linear-gradient(135deg,var(--r),var(--o));padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.hdr-title{font-weight:900;font-size:clamp(15px,4vw,18px);color:#fff;}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,0.85);margin-top:1px;}
+.hdr-date{color:#fff;font-size:11px;text-align:right;line-height:1.6;}
+.bnav{display:flex;background:#fff;border-top:1px solid #f0e0d0;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0);}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;padding:7px 2px 5px;border:none;background:none;cursor:pointer;color:#bbb;font-size:9px;border-top:2px solid transparent;line-height:1.3;}
+.nb.active{color:var(--r);font-weight:700;border-top-color:var(--r);}
+.ni{font-size:clamp(17px,5vw,21px);display:block;}
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.tab{display:none;padding:14px;}
+.tab.active{display:block;}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,0.07);}
+.card.red{border-left:4px solid var(--r);}
+.card.green{border-left:4px solid var(--g);}
+.card.blue{border-left:4px solid var(--b);}
+.card.orange{border-left:4px solid var(--o);}
+.card.purple{border-left:4px solid var(--pur);}
+.sec-t{font-weight:800;font-size:16px;margin-bottom:12px;color:#2c3e50;}
+.lbl{font-size:12px;font-weight:600;color:var(--gray);margin-bottom:4px;margin-top:10px;display:block;}
+.val{font-weight:700;font-size:15px;color:#2c3e50;}
+input,select,textarea{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;font-size:14px;outline:none;background:var(--light);font-family:inherit;color:#2c3e50;transition:border-color .2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--r);}
+textarea{resize:vertical;min-height:60px;}
+.btn{width:100%;background:linear-gradient(135deg,var(--r),var(--o));color:#fff;border:none;border-radius:10px;padding:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px;}
+.btn:active{opacity:.85;}
+.btn-sm{background:var(--r);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+.btn-g{background:var(--g);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+.btn-b{background:var(--b);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+.btn-del{background:#fee2e2;border:none;border-radius:6px;padding:5px 8px;cursor:pointer;font-size:13px;}
+.badge-lila{background:#f3e5ff;color:var(--lila);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;display:inline-block;}
+.badge-vadri{background:#e8f8f0;color:var(--vadri);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;display:inline-block;}
+.badge-lal{background:#fde8e8;color:var(--lal);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;display:inline-block;}
+.badge-gulabi{background:#fde8f4;color:var(--gulabi);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;display:inline-block;}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.dash-card{background:#fff;border-radius:14px;padding:14px 10px;text-align:center;box-shadow:0 1px 8px rgba(0,0,0,0.07);}
+.dash-num{font-weight:900;font-size:clamp(18px,5vw,22px);}
+.dash-lbl{font-size:11px;color:var(--gray);margin-top:3px;}
+.stk-table{width:100%;border-collapse:collapse;font-size:13px;}
+.stk-table th{background:#fdf0e8;color:var(--r);font-weight:700;padding:8px 6px;text-align:left;border-bottom:2px solid var(--border);}
+.stk-table td{padding:8px 6px;border-bottom:1px solid #f5ede8;vertical-align:middle;}
+.stk-table tr:last-child td{border-bottom:none;}
+.prog-wrap{background:#f0e0d0;border-radius:20px;height:8px;margin-top:4px;}
+.prog-bar{background:linear-gradient(to right,var(--r),var(--o));border-radius:20px;height:8px;transition:width .3s;}
+.lab-row{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.truck-row{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:3px solid var(--o);box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.exp-row{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:3px solid var(--r);box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.chip-row{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.chip{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--gray);}
+.chip.active{background:var(--r);color:#fff;border-color:var(--r);font-weight:700;}
+#toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#2c3e50;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;display:none;z-index:9999;max-width:85vw;text-align:center;}
+#toast.ok{background:var(--g);}
+#toast.err{background:var(--r);}
+#toast.info{background:var(--b);}
+.brand-big{font-size:clamp(26px,6vw,32px);font-weight:900;color:var(--r);text-align:center;}
+.err-msg{color:var(--r);font-size:12px;margin:4px 0;}
+.pin-boxes{display:flex;gap:10px;justify-content:center;margin:8px 0;}
+.pin-box{width:52px;height:58px;border:2px solid var(--border);border-radius:12px;text-align:center;font-size:26px;font-weight:700;background:var(--light);outline:none;}
+.pin-box:focus{border-color:var(--r);}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.row{display:flex;gap:8px;align-items:flex-start;}
+.row.c{align-items:center;}
+.f1{flex:1;}
+.empty{text-align:center;color:#bbb;padding:32px 0;font-size:14px;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--r);margin:0 3px;}
+.dot:nth-child(1){animation:bounce .9s infinite 0s;}
+.dot:nth-child(2){animation:bounce .9s infinite .2s;}
+.dot:nth-child(3){animation:bounce .9s infinite .4s;}
+/* Mic button */
+.mic-btn{background:none;border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:16px;flex-shrink:0;transition:all .2s;}
+.mic-btn.listening{background:var(--r);border-color:var(--r);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+/* Labour profile card */
+.prof-card{background:#fff;border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,0.07);}
+.prof-hdr{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+.prof-body{display:none;padding:0 14px 14px;border-top:1px solid #f0e0d0;}
+.prof-body.open{display:block;}
+/* PIN setup */
+.user-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.user-slot{background:#fff;border:2px dashed var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;}
+.user-slot.filled{border:2px solid var(--o);background:#fff9f5;}
+.user-slot-name{font-weight:700;font-size:13px;color:#2c3e50;margin-top:6px;}
+.user-slot-role{font-size:11px;color:var(--gray);}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:#ddd;border-radius:3px;}
+
+/* ── SECRET PIN OVERLAY ── */
+#secret-overlay{position:fixed;inset:0;background:linear-gradient(135deg,#c0392b,#e67e22);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;}
+#secret-overlay.hidden{display:none;}
+.secret-box{background:#fff;border-radius:20px;padding:28px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.2);}
+
+/* ── MOBILE FIXES ── */
+/* Nav buttons - always visible */
+.bnav{display:flex!important;background:#fff;border-top:1px solid #f0e0d0;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0);min-height:56px;}
+.nb{flex:1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;border:none;background:none;cursor:pointer;color:#bbb;font-size:9px;border-top:2px solid transparent;line-height:1.3;min-width:0;overflow:hidden;}
+.nb.active{color:var(--r);font-weight:700;border-top-color:var(--r);}
+.ni{font-size:20px;display:block;line-height:1.2;}
+
+/* Header buttons - proper sizing */
+.hdr{padding:10px 12px!important;gap:6px;}
+.hdr-date{font-size:10px!important;line-height:1.4;}
+
+/* Header action buttons */
+.hdr-action-btn{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:#fff;border-radius:7px;padding:5px 8px;font-size:10px;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+
+/* Forms - proper padding on mobile */
+.tab{padding:12px 10px!important;}
+.card{padding:12px!important;}
+
+/* Row flex - wrap on small screens */
+.row{flex-wrap:wrap;}
+.row .f1{min-width:120px;}
+
+/* Input sizing */
+input,select,textarea{font-size:14px!important;padding:9px 10px!important;}
+
+/* Buttons full width on mobile */
+.btn{padding:11px!important;font-size:14px!important;}
+.btn-sm{padding:7px 11px!important;font-size:12px!important;}
+
+/* Truck form flex wrap */
+#truck-form .row{flex-wrap:wrap;}
+#truck-form select,#truck-form input[type="number"]{min-width:80px;}
+
+/* Setup form */
+#setup-list .row{flex-wrap:wrap;}
+
+/* Table overflow */
+.stk-table{font-size:12px!important;}
+.stk-table th,.stk-table td{padding:6px 4px!important;}
+
+/* Dash grid */
+.dash-grid{grid-template-columns:1fr 1fr!important;gap:8px!important;}
+.dash-card{padding:10px 6px!important;}
+.dash-num{font-size:clamp(14px,4vw,20px)!important;}
+
+/* Content must fill space */
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;}
+
+/* Screen must be full height */
+.screen.active{height:100vh;height:100dvh;}
+#main{height:100vh;height:100dvh;}
+
+@media(min-width:900px){
+  body{background:#e8ddd8;display:flex;align-items:center;justify-content:center;}
+  #app{height:92vh;border-radius:24px;max-width:520px;}
+  .tab{padding:16px!important;}
+  .nb{font-size:10px;}
+  .ni{font-size:22px;}
+}
+@media(max-width:380px){
+  .nb span:not(.ni){font-size:8px;}
+  .ni{font-size:18px;}
+  .hdr-title{font-size:14px!important;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="toast"></div>
+
+<!-- SECRET PIN OVERLAY -->
+<div id="secret-overlay">
+  <div style="font-size:64px;margin-bottom:12px">🔒</div>
+  <div style="color:#fff;font-size:22px;font-weight:900;margin-bottom:6px">Umiya Masala</div>
+  <div style="color:rgba(255,255,255,0.85);font-size:13px;margin-bottom:24px;text-align:center">Secret code nakho — authorized personnel only</div>
+  <div class="secret-box">
+    <div style="font-size:13px;font-weight:700;color:#2c3e50;margin-bottom:12px">🔐 Secret Code</div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-bottom:12px">
+      <input class="pin-box" id="sc1" maxlength="1" type="password" inputmode="numeric" oninput="scMove(this,'sc2')" onkeydown="scBack(event,this,'')"/>
+      <input class="pin-box" id="sc2" maxlength="1" type="password" inputmode="numeric" oninput="scMove(this,'sc3')" onkeydown="scBack(event,this,'sc1')"/>
+      <input class="pin-box" id="sc3" maxlength="1" type="password" inputmode="numeric" oninput="scMove(this,'sc4')" onkeydown="scBack(event,this,'sc2')"/>
+      <input class="pin-box" id="sc4" maxlength="1" type="password" inputmode="numeric" oninput="scMove(this,'')" onkeydown="scBack(event,this,'sc3')"/>
+    </div>
+    <div id="sc-err" style="color:var(--r);font-size:12px;margin-bottom:8px;min-height:16px;text-align:center"></div>
+    <button class="btn" onclick="checkSecretCode()" style="margin-top:0">Pravesh Karo 🔓</button>
+    <div style="font-size:11px;color:#aaa;margin-top:10px">First time: code set karo</div>
+  </div>
+</div>
+
+<!-- SPLASH -->
+<div id="splash" class="screen center-sc active">
+  <div style="font-size:72px;margin-bottom:10px">🌶️</div>
+  <div class="brand-big">Umiya Masala</div>
+  <div style="color:var(--gray);font-size:14px;margin-top:6px;text-align:center">Factory Management System</div>
+  <div style="margin-top:28px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+</div>
+
+<!-- USER SELECT -->
+<div id="user-select" class="screen center-sc">
+  <div style="font-size:52px;margin-bottom:8px">🌶️</div>
+  <div class="brand-big">Umiya Masala</div>
+  <div style="color:var(--gray);font-size:13px;margin:6px 0 20px;text-align:center">Tamaro Account Select Karo</div>
+  <div id="user-grid-div" style="width:100%;max-width:380px"></div>
+  <div style="margin-top:16px;max-width:380px;width:100%">
+    <button class="btn" onclick="showSc('setup')" id="setup-btn" style="background:linear-gradient(135deg,var(--b),var(--pur))">⚙️ Users Setup Karo</button>
+  </div>
+</div>
+
+<!-- USER SETUP -->
+<div id="setup" class="screen center-sc">
+  <div style="max-width:400px;width:100%">
+    <button onclick="showSc('user-select')" style="background:none;border:none;color:var(--r);font-weight:700;cursor:pointer;margin-bottom:12px">← Pachi</button>
+    <div class="brand-big" style="font-size:20px;margin-bottom:16px">👥 Users Setup</div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--gray);margin-bottom:12px">4 thi 10 users sudi set kari shako. Dreknu naam ane 4-digit PIN rakho.</div>
+      <div id="setup-list"></div>
+      <button class="btn-g" onclick="addUserSlot()" style="width:100%;margin-top:8px;border-radius:8px;padding:10px;font-size:13px">+ Navo User Umero</button>
+    </div>
+    <button class="btn" onclick="saveSetup()">Setup Save Karo ✅</button>
+  </div>
+</div>
+
+<!-- PIN LOGIN -->
+<div id="pin-login" class="screen center-sc">
+  <div style="font-size:48px;margin-bottom:8px">🔐</div>
+  <div id="pin-user-name" style="font-size:20px;font-weight:900;color:var(--r);margin-bottom:4px"></div>
+  <div style="color:var(--gray);font-size:13px;margin:4px 0 16px">Tamaro PIN nakho</div>
+  <div class="card" style="max-width:380px;width:100%">
+    <div class="pin-boxes">
+      <input class="pin-box" id="p1" maxlength="1" type="password" inputmode="numeric" oninput="pinMove(this,'p2')" onkeydown="pinBack(event,this,'')"/>
+      <input class="pin-box" id="p2" maxlength="1" type="password" inputmode="numeric" oninput="pinMove(this,'p3')" onkeydown="pinBack(event,this,'p1')"/>
+      <input class="pin-box" id="p3" maxlength="1" type="password" inputmode="numeric" oninput="pinMove(this,'p4')" onkeydown="pinBack(event,this,'p2')"/>
+      <input class="pin-box" id="p4" maxlength="1" type="password" inputmode="numeric" oninput="pinMove(this,'')"   onkeydown="pinBack(event,this,'p3')"/>
+    </div>
+    <div id="pin-err" class="err-msg" style="display:none;text-align:center"></div>
+    <button class="btn" onclick="doPin()">Login ✅</button>
+    <button onclick="showSc('user-select')" style="width:100%;background:none;border:none;color:var(--gray);font-size:13px;margin-top:8px;cursor:pointer">← Pachi</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="screen">
+  <div class="hdr">
+    <div>
+      <div class="hdr-title">🌶️ Umiya Masala</div>
+      <div class="hdr-sub" id="h-greet">Factory Manager</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="hdr-date" id="h-date"></div>
+      <button onclick="showExportModal()" class="hdr-action-btn">📄</button>
+      <button onclick="doLogout()" class="hdr-action-btn">Exit</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- DASHBOARD -->
+    <div id="tab-dash" class="tab active">
+      <div class="sec-t">📊 Aaj nu Overview</div>
+      <div class="dash-grid" id="dash-stats"></div>
+      <div class="card orange">
+        <div style="font-weight:700;margin-bottom:10px">🌶️ Masala-wise Complete Stock</div>
+        <div id="dash-masala"></div>
+      </div>
+      <div class="card green">
+        <div style="font-weight:700;margin-bottom:8px">💰 Aaj nu Profit Summary</div>
+        <div id="dash-profit"></div>
+      </div>
+      <div id="dash-alerts"></div>
+    </div>
+
+    <!-- RAW MATERIAL -->
+    <div id="tab-raw" class="tab">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div class="sec-t" style="margin:0">🌾 Raw Material</div>
+        <button class="btn-sm" onclick="toggleForm('raw-form',this)">+ Navo Entry</button>
+      </div>
+      <div id="raw-form" style="display:none" class="card">
+        <input type="hidden" id="raw-eid"/>
+        <label class="lbl">Masala Type *</label>
+        <select id="rf-type">
+          <option value="lila">🟣 Lila Masala</option>
+          <option value="vadri">🟢 Vadri Masala</option>
+          <option value="lal">🔴 Lal Masala</option>
+          <option value="gulabi">🩷 Gulabi Masala</option>
+        </select>
+        <label class="lbl">Raw Material nu Naam *</label>
+        <div class="row c">
+          <input id="rf-name" placeholder="Mirchi, Haldi, Dhania..." type="text" class="f1"/>
+          <button class="mic-btn" id="mic-rf-name" onclick="startMic('rf-name','mic-rf-name')" title="Voice Input">🎤</button>
+        </div>
+        <div class="row">
+          <div class="f1"><label class="lbl">Quantity (Nang) *</label><input id="rf-qty" type="number" placeholder="100" min="0" step="1"/></div>
+          <div class="f1"><label class="lbl">Rate (₹/Nang) *</label><input id="rf-rate" type="number" placeholder="50" min="0" step="0.01" oninput="calcRawTotal()"/></div>
+        </div>
+        <label class="lbl">Total Amount (₹)</label>
+        <input id="rf-total" type="number" placeholder="Auto calculate" readonly style="background:#f0f0f0"/>
+        <label class="lbl">Supplier nu Naam</label>
+        <div class="row c">
+          <input id="rf-supplier" placeholder="Patel Traders..." type="text" class="f1"/>
+          <button class="mic-btn" id="mic-rf-sup" onclick="startMic('rf-supplier','mic-rf-sup')" title="Voice Input">🎤</button>
+        </div>
+        <label class="lbl">Date</label>
+        <input id="rf-date" type="date"/>
+        <label class="lbl">Note</label>
+        <div class="row c">
+          <textarea id="rf-note" placeholder="Koi note..." class="f1" style="min-height:40px"></textarea>
+          <button class="mic-btn" id="mic-rf-note" onclick="startMic('rf-note','mic-rf-note')" title="Voice Input">🎤</button>
+        </div>
+        <button class="btn" id="raw-save-btn" onclick="saveRaw()">Raw Material Save Karo 🌾</button>
+      </div>
+      <div class="card red">
+        <div style="font-weight:700;margin-bottom:10px">📦 Raw Material Stock Summary</div>
+        <div id="raw-summary"></div>
+      </div>
+      <div class="sec-t" style="margin-top:4px">📋 Raw Material History</div>
+      <div id="raw-list"></div>
+    </div>
+
+    <!-- LABOUR -->
+    <div id="tab-labour" class="tab">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div class="sec-t" style="margin:0">👷 Labour Processing</div>
+        <button class="btn-sm" onclick="toggleForm('lab-form',this)">+ Navi Entry</button>
+      </div>
+      <div id="lab-form" style="display:none" class="card">
+        <input type="hidden" id="lab-eid"/>
+        <label class="lbl">Labour nu Naam *</label>
+        <div class="row c">
+          <input id="lf-name" placeholder="Ramesh, Suresh..." type="text" class="f1"/>
+          <button class="mic-btn" id="mic-lf-name" onclick="startMic('lf-name','mic-lf-name')" title="Voice Input">🎤</button>
+        </div>
+        <label class="lbl">Masala Type *</label>
+        <select id="lf-type">
+          <option value="lila">🟣 Lila Masala</option>
+          <option value="vadri">🟢 Vadri Masala</option>
+          <option value="lal">🔴 Lal Masala</option>
+          <option value="gulabi">🩷 Gulabi Masala</option>
+        </select>
+        <div class="row">
+          <div class="f1"><label class="lbl">Raw Material Aapyu (Nang)</label><input id="lf-given" type="number" placeholder="50" min="0" step="1" oninput="calcLabCharge()"/></div>
+          <div class="f1"><label class="lbl">Complete Masala Aavyu (Nang)</label><input id="lf-received" type="number" placeholder="45" min="0" step="1"/></div>
+        </div>
+        <div class="row">
+          <div class="f1"><label class="lbl">1 Nang no Charge (₹)</label><input id="lf-rate" type="number" placeholder="10" min="0" step="0.01" oninput="calcLabCharge()"/></div>
+          <div class="f1"><label class="lbl">Total Charge (₹) — Auto</label><input id="lf-charge" type="number" placeholder="Auto" readonly style="background:#f0f0f0"/></div>
+        </div>
+        <label class="lbl">Date</label>
+        <input id="lf-date" type="date"/>
+        <label class="lbl">Note</label>
+        <div class="row c">
+          <input id="lf-note" placeholder="Koi note..." class="f1"/>
+          <button class="mic-btn" id="mic-lf-note" onclick="startMic('lf-note','mic-lf-note')" title="Voice Input">🎤</button>
+        </div>
+        <button class="btn" id="lab-save-btn" onclick="saveLabour()">Labour Entry Save Karo 👷</button>
+      </div>
+      <div class="sec-t" style="margin-top:4px">👷 Labour Profiles</div>
+      <div id="lab-profiles"></div>
+    </div>
+
+    <!-- STOCK -->
+    <div id="tab-stock" class="tab">
+      <div class="sec-t">📦 Complete Masala Stock</div>
+      <div id="complete-stock-cards"></div>
+      <div class="sec-t" style="margin-top:4px">🚚 Truck Delivery Entry</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:13px;color:var(--gray)">Roj 2-3 truck delivery record karo</div>
+        <button class="btn-sm" onclick="toggleForm('truck-form',this)">+ Navi Delivery</button>
+      </div>
+      <div id="truck-form" style="display:none" class="card">
+        <input type="hidden" id="tf-eid"/>
+        <label class="lbl">Truck Number</label>
+        <div class="row c">
+          <input id="tf-truck" placeholder="GJ-05-AB-1234" type="text" class="f1"/>
+          <button class="mic-btn" id="mic-tf-truck" onclick="startMic('tf-truck','mic-tf-truck')" title="Voice Input">🎤</button>
+        </div>
+        <label class="lbl">Date *</label>
+        <input id="tf-date" type="date"/>
+        <div style="font-weight:600;font-size:13px;margin:10px 0 6px">Masala Details (Nang + Rate per Nang):</div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <select id="tf-type" style="flex:1;min-width:100px">
+            <option value="lila">🟣 Lila</option>
+            <option value="vadri">🟢 Vadri</option>
+            <option value="lal">🔴 Lal</option>
+            <option value="gulabi">🩷 Gulabi</option>
+          </select>
+          <input id="tf-qty" type="number" placeholder="Nang" style="flex:1;min-width:70px" min="0" step="1"/>
+          <input id="tf-rate" type="number" placeholder="₹/Nang" style="flex:1;min-width:70px" min="0" step="0.01"/>
+          <button class="btn-g" onclick="addTruckItem()" style="padding:8px 12px;flex-shrink:0">+ Add</button>
+        </div>
+        <div id="tf-items-list" style="margin-top:8px"></div>
+        <div id="tf-total-show" style="font-weight:700;font-size:14px;color:var(--g);margin-top:6px;text-align:right"></div>
+        <label class="lbl">Note</label>
+        <div class="row c">
+          <input id="tf-note" placeholder="Driver name, area..." class="f1"/>
+          <button class="mic-btn" id="mic-tf-note" onclick="startMic('tf-note','mic-tf-note')" title="Voice Input">🎤</button>
+        </div>
+        <button class="btn" id="truck-save-btn" onclick="saveTruck()">Delivery Save Karo 🚚</button>
+      </div>
+      <div id="truck-list"></div>
+    </div>
+
+    <!-- MONEY -->
+    <div id="tab-money" class="tab">
+      <div class="sec-t">💰 Paisa & Profit</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:13px;color:var(--gray)">Roj ni aavak note karo</div>
+        <button class="btn-sm" onclick="toggleForm('inc-form',this)">+ Aavak Umero</button>
+      </div>
+      <div id="inc-form" style="display:none" class="card">
+        <label class="lbl">Date *</label>
+        <input id="if-date" type="date"/>
+        <label class="lbl">Masala Type</label>
+        <select id="if-type">
+          <option value="all">Badha</option>
+          <option value="lila">🟣 Lila</option>
+          <option value="vadri">🟢 Vadri</option>
+          <option value="lal">🔴 Lal</option>
+          <option value="gulabi">🩷 Gulabi</option>
+        </select>
+        <div class="row">
+          <div class="f1"><label class="lbl">Quantity Vachi (Nang)</label><input id="if-qty" type="number" placeholder="200" min="0" step="1" oninput="calcIncTotal()"/></div>
+          <div class="f1"><label class="lbl">Rate (₹/Nang)</label><input id="if-rate" type="number" placeholder="80" min="0" step="0.01" oninput="calcIncTotal()"/></div>
+        </div>
+        <label class="lbl">Total Amount (₹)</label>
+        <input id="if-total" type="number" placeholder="Auto calculate thase" readonly style="background:#f0f0f0"/>
+        <label class="lbl">Note</label>
+        <div class="row c">
+          <input id="if-note" placeholder="Truck no, area..." class="f1"/>
+          <button class="mic-btn" id="mic-if-note" onclick="startMic('if-note','mic-if-note')" title="Voice Input">🎤</button>
+        </div>
+        <button class="btn" onclick="saveIncome()">Aavak Save Karo 💰</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px">
+        <div class="sec-t" style="margin:0">🧾 Kharcha</div>
+        <button class="btn-sm" onclick="toggleForm('exp-form',this)">+ Kharcho Umero</button>
+      </div>
+      <div id="exp-form" style="display:none" class="card">
+        <label class="lbl">Kharcha no Type *</label>
+        <select id="ef-type">
+          <option>Rent</option><option>Bijli</option><option>Labour Payment</option>
+          <option>Transport</option><option>Packaging</option><option>Machine Repair</option>
+          <option>Raw Material</option><option>Other</option>
+        </select>
+        <div class="row">
+          <div class="f1"><label class="lbl">Amount (₹) *</label><input id="ef-amt" type="number" placeholder="5000" min="0"/></div>
+          <div class="f1"><label class="lbl">Date *</label><input id="ef-date" type="date"/></div>
+        </div>
+        <label class="lbl">Description</label>
+        <div class="row c">
+          <input id="ef-desc" placeholder="Shu mate kharcho thayo..." class="f1"/>
+          <button class="mic-btn" id="mic-ef-desc" onclick="startMic('ef-desc','mic-ef-desc')" title="Voice Input">🎤</button>
+        </div>
+        <button class="btn" onclick="saveExpense()">Kharcho Save Karo 🧾</button>
+      </div>
+      <div class="card green">
+        <div style="font-weight:700;margin-bottom:10px;font-size:15px">📈 Financial Summary</div>
+        <div id="fin-summary"></div>
+      </div>
+      <div class="chip-row">
+        <button class="chip active" onclick="setFinPeriod('today',this)">Aaj</button>
+        <button class="chip" onclick="setFinPeriod('week',this)">Hafto</button>
+        <button class="chip" onclick="setFinPeriod('month',this)">Mahino</button>
+        <button class="chip" onclick="setFinPeriod('all',this)">Badhu</button>
+      </div>
+      <div id="fin-detail"></div>
+    </div>
+  </div>
+
+  <div class="bnav">
+    <button class="nb active" onclick="switchTab('dash',this)"><span class="ni">📊</span>Dashboard</button>
+    <button class="nb" onclick="switchTab('raw',this)"><span class="ni">🌾</span>Raw</button>
+    <button class="nb" onclick="switchTab('labour',this)"><span class="ni">👷</span>Labour</button>
+    <button class="nb" onclick="switchTab('stock',this)"><span class="ni">📦</span>Stock</button>
+    <button class="nb" onclick="switchTab('money',this)"><span class="ni">💰</span>Paisa</button>
+  </div>
+</div>
+
+<!-- PDF EXPORT MODAL -->
+<div id="pdf-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9998;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border-radius:16px;padding:20px;max-width:400px;width:100%">
+    <div style="font-weight:800;font-size:16px;margin-bottom:12px">📄 PDF Export</div>
+    <label class="lbl">Date Select Karo</label>
+    <input id="pdf-date" type="date"/>
+    <div style="font-size:12px;color:var(--gray);margin-top:6px">Aa date no badho j data ek PDF ma aavse — raw material, labour, truck delivery, income, kharcha badhu.</div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn" onclick="generatePDF()" style="margin-top:0">📥 PDF Download Karo</button>
+      <button onclick="document.getElementById('pdf-modal').style.display='none'" style="flex:1;background:#f0f0f0;border:none;border-radius:10px;padding:12px;font-size:14px;cursor:pointer;margin-top:0">Raheva Do</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ══════════════════════════════════════
+// SHARED DATA KEY (same for all users)
+// ══════════════════════════════════════
+const SHARED_KEY = 'umiya_shared_db_v2';
+const USERS_KEY  = 'umiya_users_v2';
+
+let CURRENT_USER = null;
+let DB = {raw:[],labour:[],trucks:[],income:[],expenses:[]};
+let truckItems = [];
+let finPeriod = 'today';
+let micRecognition = null;
+
+const MASALA = {
+  lila:  {label:'Lila Masala',  emoji:'🟣', color:'var(--lila)'},
+  vadri: {label:'Vadri Masala', emoji:'🟢', color:'var(--vadri)'},
+  lal:   {label:'Lal Masala',   emoji:'🔴', color:'var(--lal)'},
+  gulabi:{label:'Gulabi Masala',emoji:'🩷', color:'var(--gulabi)'}
+};
+
+// ──────────────────────────────────────
+// STORAGE — shared across all users
+// ──────────────────────────────────────
+function loadDB(){
+  try{
+    let v=localStorage.getItem(SHARED_KEY);
+    // If main key missing, try backup
+    if(!v)v=localStorage.getItem(SHARED_KEY+'_bkp');
+    if(v){
+      const parsed=JSON.parse(v);
+      DB=parsed;
+    }
+    DB.raw=DB.raw||[];DB.labour=DB.labour||[];
+    DB.trucks=DB.trucks||[];DB.income=DB.income||[];DB.expenses=DB.expenses||[];
+  }catch(e){
+    console.error('loadDB error',e);
+    // Try backup
+    try{
+      const bkp=localStorage.getItem(SHARED_KEY+'_bkp');
+      if(bkp)DB=JSON.parse(bkp);
+    }catch{}
+    DB.raw=DB.raw||[];DB.labour=DB.labour||[];
+    DB.trucks=DB.trucks||[];DB.income=DB.income||[];DB.expenses=DB.expenses||[];
+  }
+}
+function saveDB(){
+  try{
+    const data=JSON.stringify(DB);
+    localStorage.setItem(SHARED_KEY,data);
+    // Backup copy - extra safety
+    localStorage.setItem(SHARED_KEY+'_bkp',data);
+  }catch(e){
+    showToast('Storage full! Data may not be saved.','err');
+  }
+}
+function getUsers(){try{return JSON.parse(localStorage.getItem(USERS_KEY))||[];}catch{return [];}}
+function saveUsers(u){localStorage.setItem(USERS_KEY,JSON.stringify(u));}
+
+// ──────────────────────────────────────
+// UTILS
+// ──────────────────────────────────────
+const uid    = ()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const fmtCur = n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN   = n=>Number(n||0).toLocaleString('en-IN')+' Nang';
+const fmtDate= d=>{try{return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}catch{return d;}};
+const fmtDT  = d=>{try{const dt=new Date(d);return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})+' '+dt.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});}catch{return d;}};
+const today  = ()=>new Date().toISOString().split('T')[0];
+
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className=type;t.style.display='block';
+  clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2800);
+}
+function showSc(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function toggleForm(id,btn){
+  const f=document.getElementById(id);const open=f.style.display==='none';
+  f.style.display=open?'block':'none';
+  if(btn){const orig=btn.dataset.orig||btn.textContent;btn.dataset.orig=orig;btn.textContent=open?'✕ Band':orig;}
+}
+function setBadge(type){const m=MASALA[type];return `<span class="badge-${type}">${m.emoji} ${m.label}</span>`;}
+function calcRawTotal(){const q=parseFloat(document.getElementById('rf-qty').value)||0;const r=parseFloat(document.getElementById('rf-rate').value)||0;document.getElementById('rf-total').value=(q*r).toFixed(2);}
+function calcLabCharge(){const q=parseFloat(document.getElementById('lf-given').value)||0;const r=parseFloat(document.getElementById('lf-rate').value)||0;document.getElementById('lf-charge').value=(q*r).toFixed(2);}
+function calcIncTotal(){const q=parseFloat(document.getElementById('if-qty').value)||0;const r=parseFloat(document.getElementById('if-rate').value)||0;document.getElementById('if-total').value=(q*r).toFixed(2);}
+
+// ──────────────────────────────────────
+// MICROPHONE
+// ──────────────────────────────────────
+function startMic(targetId, btnId){
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SpeechRec){showToast('Browser mic support nathi','err');return;}
+  if(micRecognition){micRecognition.stop();micRecognition=null;document.querySelectorAll('.mic-btn').forEach(b=>b.classList.remove('listening'));return;}
+  const rec = new SpeechRec();
+  rec.lang = 'gu-IN';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  rec.onstart = ()=>{micRecognition=rec;document.getElementById(btnId).classList.add('listening');showToast('Bolo... 🎤','info');};
+  rec.onresult = e=>{
+    const txt = e.results[0][0].transcript;
+    const el = document.getElementById(targetId);
+    el.value = (el.value?el.value+' ':'')+txt;
+    el.dispatchEvent(new Event('input'));
+    showToast('✅ '+txt,'ok');
+  };
+  rec.onerror = e=>{showToast('Mic error: '+e.error,'err');};
+  rec.onend = ()=>{micRecognition=null;document.getElementById(btnId).classList.remove('listening');};
+  try{rec.start();}catch(e){showToast('Mic sharu thayun nathi: '+e.message,'err');}
+}
+
+// ──────────────────────────────────────
+// SPLASH & AUTH
+// ──────────────────────────────────────
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    // Check secret code first
+    if(isSessionValid()){
+      document.getElementById('secret-overlay').classList.add('hidden');
+      loadDB();const users=getUsers();
+      if(!users.length)showSc('setup');
+      else{renderUserGrid();showSc('user-select');}
+    } else {
+      // Show secret overlay
+      document.getElementById('secret-overlay').classList.remove('hidden');
+      setTimeout(()=>{ try{document.getElementById('sc1').focus();}catch{} },400);
+    }
+  },1400);
+});
+
+function renderUserGrid(){
+  const users=getUsers();
+  let html='<div class="user-grid">';
+  users.forEach((u,i)=>{
+    html+=`<div class="user-slot filled" onclick="selectUser(${i})">
+      <div style="font-size:32px">${u.emoji||'👤'}</div>
+      <div class="user-slot-name">${u.name}</div>
+      <div class="user-slot-role">${u.role||'User'}</div>
+    </div>`;
+  });
+  html+='</div>';
+  document.getElementById('user-grid-div').innerHTML=html;
+}
+
+let pendingUserIdx=null;
+function selectUser(idx){
+  const users=getUsers();const u=users[idx];
+  pendingUserIdx=idx;
+  document.getElementById('pin-user-name').textContent=u.emoji+' '+u.name;
+  ['p1','p2','p3','p4'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pin-err').style.display='none';
+  showSc('pin-login');
+  setTimeout(()=>document.getElementById('p1').focus(),300);
+}
+
+function pinMove(el,nxt){
+  el.value=el.value.replace(/\D/g,'');
+  if(el.value&&nxt)document.getElementById(nxt).focus();
+  const f=['p1','p2','p3','p4'].map(i=>document.getElementById(i).value).join('');
+  if(f.length===4)setTimeout(doPin,200);
+}
+function pinBack(e,el,prev){if(e.key==='Backspace'&&!el.value&&prev)document.getElementById(prev).focus();}
+
+function doPin(){
+  const entered=['p1','p2','p3','p4'].map(i=>document.getElementById(i).value).join('');
+  const users=getUsers();const u=users[pendingUserIdx];
+  const err=document.getElementById('pin-err');
+  if(entered.length!==4){err.textContent='4 digit nakho!';err.style.display='block';return;}
+  if(entered!==u.pin){err.textContent='PIN galat che! Phir try karo.';err.style.display='block';['p1','p2','p3','p4'].forEach(id=>document.getElementById(id).value='');document.getElementById('p1').focus();return;}
+  CURRENT_USER=u;
+  initMain();showSc('main');showToast('Welcome, '+u.name+'! 🎉');
+}
+
+function doLogout(){CURRENT_USER=null;renderUserGrid();showSc('user-select');}
+
+// ──────────────────────────────────────
+// SETUP
+// ──────────────────────────────────────
+const EMOJIS=['👤','👷','👨‍🍳','👩‍💼','🧑‍🌾','👨‍💼','🧑‍💻','👨‍🔧','👩‍🔧','🧑‍🏭'];
+let setupUsers=[];
+
+function showSc_setup(){
+  const existing=getUsers();
+  setupUsers=existing.length?[...existing]:[{name:'',pin:'',role:'',emoji:'👤'},{name:'',pin:'',role:'',emoji:'👤'}];
+  renderSetupList();showSc('setup');
+}
+document.querySelector('#user-select .btn').addEventListener?document.addEventListener('click',e=>{if(e.target.id==='setup-btn')showSc_setup();}):null;
+// override the onclick
+setTimeout(()=>{const b=document.getElementById('setup-btn');if(b)b.onclick=showSc_setup;},100);
+
+function addUserSlot(){
+  if(setupUsers.length>=10){showToast('Max 10 users!','err');return;}
+  setupUsers.push({name:'',pin:'',role:'',emoji:EMOJIS[setupUsers.length]||'👤'});
+  renderSetupList();
+}
+
+function renderSetupList(){
+  document.getElementById('setup-list').innerHTML=setupUsers.map((u,i)=>`
+    <div style="background:#fdf6f0;border-radius:10px;padding:12px;margin-bottom:10px;position:relative">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-weight:700;font-size:13px">User ${i+1}</div>
+        ${setupUsers.length>4?`<button onclick="removeUser(${i})" style="background:#fee2e2;border:none;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px">🗑 Kadho</button>`:''}
+      </div>
+      <div class="row">
+        <div class="f1">
+          <label class="lbl" style="margin-top:0">Naam</label>
+          <input value="${u.name}" oninput="setupUsers[${i}].name=this.value" placeholder="Rameshbhai..."/>
+        </div>
+        <div style="width:80px">
+          <label class="lbl" style="margin-top:0">Emoji</label>
+          <select onchange="setupUsers[${i}].emoji=this.value" style="padding:10px 4px">
+            ${EMOJIS.map(e=>`<option value="${e}" ${u.emoji===e?'selected':''}>${e}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <div class="f1">
+          <label class="lbl" style="margin-top:0">4-digit PIN</label>
+          <input value="${u.pin}" oninput="setupUsers[${i}].pin=this.value.replace(/\D/g,'').slice(0,4)" placeholder="1234" type="password" inputmode="numeric" maxlength="4"/>
+        </div>
+        <div class="f1">
+          <label class="lbl" style="margin-top:0">Role (optional)</label>
+          <input value="${u.role}" oninput="setupUsers[${i}].role=this.value" placeholder="Manager..."/>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function removeUser(i){if(setupUsers.length<=4){showToast('Minimum 4 users joiye!','err');return;}setupUsers.splice(i,1);renderSetupList();}
+
+function saveSetup(){
+  if(setupUsers.length<4){showToast('Minimum 4 users joiye!','err');return;}
+  for(let u of setupUsers){
+    if(!u.name.trim()){showToast('Badha users nu naam lakhо!','err');return;}
+    if(u.pin.length!==4){showToast(u.name+' no PIN 4 digit hovo joiye!','err');return;}
+  }
+  saveUsers(setupUsers);renderUserGrid();showSc('user-select');showToast('Users save thaya ✅');
+}
+
+// ──────────────────────────────────────
+// INIT
+// ──────────────────────────────────────
+function initMain(){
+  loadDB();
+  document.getElementById('h-greet').textContent='Kem cho, '+CURRENT_USER.name+'!';
+  updateDate();setInterval(updateDate,60000);
+  document.querySelectorAll('input[type="date"]').forEach(i=>{if(!i.value)i.value=today();});
+  document.getElementById('pdf-date').value=today();
+  renderAll();
+}
+function updateDate(){const n=new Date();document.getElementById('h-date').innerHTML=fmtDate(n)+'<br>'+n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});}
+function switchTab(name,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');btn.classList.add('active');
+  loadDB();renderAll();
+}
+function renderAll(){renderDash();renderRaw();renderLabour();renderStock();renderMoney();}
+
+// ──────────────────────────────────────
+// CALCULATIONS
+// ──────────────────────────────────────
+function getRawStock(){
+  const s={lila:0,vadri:0,lal:0,gulabi:0};
+  DB.raw.forEach(r=>s[r.type]+=parseFloat(r.qty)||0);
+  DB.labour.forEach(l=>s[l.type]-=parseFloat(l.given)||0);
+  return s;
+}
+function getCompleteStock(){
+  const s={lila:0,vadri:0,lal:0,gulabi:0};
+  DB.labour.forEach(l=>s[l.type]+=parseFloat(l.received)||0);
+  DB.trucks.forEach(t=>t.items&&t.items.forEach(i=>s[i.type]-=parseFloat(i.qty)||0));
+  return s;
+}
+function getTotalIncome(period){return filterByPeriod(DB.income,period).reduce((s,i)=>s+(parseFloat(i.total)||0),0);}
+function getTotalExpense(period){return filterByPeriod(DB.expenses,period).reduce((s,e)=>s+(parseFloat(e.amt)||0),0);}
+function getTotalRawCost(period){return filterByPeriod(DB.raw,period).reduce((s,r)=>s+((parseFloat(r.qty)||0)*(parseFloat(r.rate)||0)),0);}
+function getTotalLabourCost(period){return filterByPeriod(DB.labour,period).reduce((s,l)=>s+(parseFloat(l.charge)||0),0);}
+function getTotalTruckIncome(period){return filterByPeriod(DB.trucks,period).reduce((s,t)=>s+(t.totalAmt||0),0);}
+
+function filterByPeriod(arr,period){
+  const now=new Date();
+  return arr.filter(r=>{
+    const d=new Date(r.date||r.createdAt||Date.now());
+    if(period==='today')return d.toDateString()===now.toDateString();
+    if(period==='week')return(now-d)/86400000<=7;
+    if(period==='month')return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
+    return true;
+  });
+}
+function filterByDate(arr,dateStr){
+  return arr.filter(r=>{
+    const d=new Date(r.date||r.createdAt||Date.now());
+    return d.toISOString().split('T')[0]===dateStr;
+  });
+}
+
+// ──────────────────────────────────────
+// DASHBOARD
+// ──────────────────────────────────────
+function renderDash(){
+  loadDB();
+  const rawStock=getRawStock();
+  const compStock=getCompleteStock();
+  const todayIncome=getTotalIncome('today')+getTotalTruckIncome('today');
+  const todayExpense=getTotalExpense('today')+getTotalRawCost('today')+getTotalLabourCost('today');
+  const todayProfit=todayIncome-todayExpense;
+  const totalRawN=Object.values(rawStock).reduce((s,v)=>s+v,0);
+  const totalCompN=Object.values(compStock).reduce((s,v)=>s+v,0);
+
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="dash-card"><div class="dash-num" style="color:var(--r)">${fmtN(totalRawN)}</div><div class="dash-lbl">Raw Material</div></div>
+    <div class="dash-card"><div class="dash-num" style="color:var(--g)">${fmtN(totalCompN)}</div><div class="dash-lbl">Complete Masala</div></div>
+    <div class="dash-card"><div class="dash-num" style="color:var(--b)">${fmtCur(todayIncome)}</div><div class="dash-lbl">Aaj ni Aavak</div></div>
+    <div class="dash-card"><div class="dash-num" style="color:${todayProfit>=0?'var(--g)':'var(--r)'}">${fmtCur(todayProfit)}</div><div class="dash-lbl">Aaj no Profit</div></div>`;
+
+  const maxN=Math.max(...Object.values(compStock),1);
+  document.getElementById('dash-masala').innerHTML=Object.entries(MASALA).map(([k,m])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span style="font-size:13px;font-weight:600">${m.emoji} ${m.label}</span>
+        <span style="font-size:13px;font-weight:700;color:${m.color}">${fmtN(compStock[k])}</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:${Math.max((compStock[k]/maxN)*100,0)}%;background:${m.color}"></div></div>
+    </div>`).join('');
+
+  document.getElementById('dash-profit').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div style="text-align:center"><div style="font-weight:800;font-size:18px;color:var(--g)">${fmtCur(todayIncome)}</div><div style="font-size:11px;color:var(--gray)">Total Aavak</div></div>
+      <div style="text-align:center"><div style="font-weight:800;font-size:18px;color:var(--r)">${fmtCur(todayExpense)}</div><div style="font-size:11px;color:var(--gray)">Total Kharcha</div></div>
+    </div>
+    <div style="height:1px;background:#e8f8f0;margin:10px 0"></div>
+    <div style="text-align:center"><div style="font-weight:900;font-size:22px;color:${todayProfit>=0?'var(--g)':'var(--r)'}">${todayProfit>=0?'+':''}${fmtCur(todayProfit)}</div><div style="font-size:12px;color:var(--gray)">Net Profit / Loss</div></div>`;
+
+  let alerts='';
+  Object.entries(compStock).forEach(([k,v])=>{if(v<50)alerts+=`<div class="card" style="border-left:3px solid var(--r);padding:10px 14px"><span style="color:var(--r);font-weight:700">⚠️ ${MASALA[k].label}</span> — sirf ${fmtN(v)} j baki che!</div>`;});
+  document.getElementById('dash-alerts').innerHTML=alerts;
+}
+
+// ──────────────────────────────────────
+// RAW MATERIAL
+// ──────────────────────────────────────
+function saveRaw(){
+  const type=document.getElementById('rf-type').value;
+  const name=document.getElementById('rf-name').value.trim();
+  const qty=parseFloat(document.getElementById('rf-qty').value);
+  const rate=parseFloat(document.getElementById('rf-rate').value);
+  if(!name){showToast('Naam lakhо!','err');return;}
+  if(!qty||qty<=0){showToast('Quantity nakho!','err');return;}
+  if(!rate||rate<=0){showToast('Rate nakho!','err');return;}
+  const eid=document.getElementById('raw-eid').value;
+  const entry={id:eid||uid(),type,name,qty,rate,supplier:document.getElementById('rf-supplier').value.trim(),date:document.getElementById('rf-date').value||today(),note:document.getElementById('rf-note').value.trim(),createdAt:new Date().toISOString(),by:CURRENT_USER?.name||''};
+  loadDB();
+  if(eid){const i=DB.raw.findIndex(r=>r.id===eid);if(i>=0)DB.raw[i]=entry;}
+  else DB.raw.unshift(entry);
+  saveDB();
+  document.getElementById('raw-form').style.display='none';
+  document.querySelector('#tab-raw .btn-sm').textContent='+ Navo Entry';
+  ['rf-name','rf-qty','rf-rate','rf-supplier','rf-note','rf-total'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('raw-eid').value='';
+  renderRaw();renderDash();showToast('Raw material save thayun ✅');
+}
+function deleteRaw(id){if(!confirm('Delete?'))return;loadDB();DB.raw=DB.raw.filter(r=>r.id!==id);saveDB();renderRaw();renderDash();showToast('Delete thayun');}
+
+function renderRaw(){
+  loadDB();
+  const rawStock=getRawStock();
+  document.getElementById('raw-summary').innerHTML=`
+    <table class="stk-table"><thead><tr><th>Masala</th><th>Stock (Nang)</th><th>Total Kharcho</th></tr></thead><tbody>
+    ${Object.entries(MASALA).map(([k,m])=>{
+      const cost=DB.raw.filter(r=>r.type===k).reduce((s,r)=>s+(r.qty*r.rate),0);
+      return `<tr><td>${setBadge(k)}</td><td style="font-weight:700;color:${m.color}">${fmtN(rawStock[k])}</td><td>${fmtCur(cost)}</td></tr>`;
+    }).join('')}</tbody></table>`;
+
+  if(!DB.raw.length){document.getElementById('raw-list').innerHTML='<div class="empty">Koi raw material entry nathi</div>';return;}
+  document.getElementById('raw-list').innerHTML=DB.raw.map(r=>`
+    <div class="lab-row">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>${setBadge(r.type)}</div>
+        <button class="btn-del" onclick="deleteRaw('${r.id}')">🗑</button>
+      </div>
+      <div style="margin-top:6px"><span style="font-weight:700;font-size:14px">${r.name}</span>${r.supplier?`<span style="color:var(--gray);font-size:12px"> • ${r.supplier}</span>`:''}</div>
+      <div style="display:flex;gap:16px;margin-top:4px;font-size:13px;flex-wrap:wrap">
+        <span>📦 ${fmtN(r.qty)}</span>
+        <span>💰 ${fmtCur(r.rate)}/Nang</span>
+        <span style="font-weight:700;color:var(--r)">Total: ${fmtCur((r.qty||0)*(r.rate||0))}</span>
+      </div>
+      <div style="font-size:11px;color:var(--gray);margin-top:3px">${fmtDate(r.date)}${r.note?' • '+r.note:''}${r.by?' • by '+r.by:''}</div>
+    </div>`).join('');
+}
+
+// ──────────────────────────────────────
+// LABOUR — Profiles with masala-type entries
+// ──────────────────────────────────────
+function saveLabour(){
+  const name=document.getElementById('lf-name').value.trim();
+  const type=document.getElementById('lf-type').value;
+  const given=parseFloat(document.getElementById('lf-given').value)||0;
+  const received=parseFloat(document.getElementById('lf-received').value)||0;
+  const rate=parseFloat(document.getElementById('lf-rate').value)||0;
+  const charge=(given*rate);
+  if(!name){showToast('Labour nu naam lakhо!','err');return;}
+  const eid=document.getElementById('lab-eid').value;
+  const entry={id:eid||uid(),type,name,given,received,rate,charge,date:document.getElementById('lf-date').value||today(),note:document.getElementById('lf-note').value.trim(),createdAt:new Date().toISOString(),by:CURRENT_USER?.name||''};
+  loadDB();
+  if(eid){const i=DB.labour.findIndex(r=>r.id===eid);if(i>=0)DB.labour[i]=entry;}
+  else DB.labour.unshift(entry);
+  saveDB();
+  document.getElementById('lab-form').style.display='none';
+  document.querySelector('#tab-labour .btn-sm').textContent='+ Navi Entry';
+  ['lf-name','lf-given','lf-received','lf-rate','lf-charge','lf-note'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('lab-eid').value='';
+  renderLabour();renderDash();showToast('Labour entry save thayun ✅');
+}
+function deleteLabour(id){if(!confirm('Delete?'))return;loadDB();DB.labour=DB.labour.filter(r=>r.id!==id);saveDB();renderLabour();renderDash();showToast('Delete thayun');}
+function toggleProfile(name){const el=document.getElementById('prof-'+btoa(encodeURIComponent(name)).replace(/=/g,''));if(el)el.classList.toggle('open');}
+
+function renderLabour(){
+  loadDB();
+  // Group by labour name
+  const profiles={};
+  DB.labour.forEach(l=>{
+    if(!profiles[l.name])profiles[l.name]={name:l.name,entries:[],totalGiven:0,totalReceived:0,totalCharge:0};
+    profiles[l.name].entries.push(l);
+    profiles[l.name].totalGiven+=l.given||0;
+    profiles[l.name].totalReceived+=l.received||0;
+    profiles[l.name].totalCharge+=l.charge||0;
+  });
+  const profList=Object.values(profiles);
+  if(!profList.length){document.getElementById('lab-profiles').innerHTML='<div class="empty">Koi labour entry nathi</div>';return;}
+
+  document.getElementById('lab-profiles').innerHTML=profList.map(p=>{
+    const key=btoa(encodeURIComponent(p.name)).replace(/=/g,'');
+    // Per masala summary
+    const masalaSums={lila:{g:0,r:0,c:0},vadri:{g:0,r:0,c:0},lal:{g:0,r:0,c:0},gulabi:{g:0,r:0,c:0}};
+    p.entries.forEach(e=>{masalaSums[e.type].g+=e.given||0;masalaSums[e.type].r+=e.received||0;masalaSums[e.type].c+=e.charge||0;});
+    const masalaRows=Object.entries(MASALA).filter(([k])=>masalaSums[k].g>0||masalaSums[k].r>0).map(([k,m])=>`
+      <tr><td>${setBadge(k)}</td><td>${fmtN(masalaSums[k].g)}</td><td style="color:var(--g)">${fmtN(masalaSums[k].r)}</td><td style="color:var(--r)">${fmtCur(masalaSums[k].c)}</td></tr>`).join('');
+
+    const entryRows=p.entries.map(e=>`
+      <div style="background:#fdf6f0;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>${setBadge(e.type)} <span style="font-size:11px;color:var(--gray)">${fmtDT(e.createdAt||e.date)}</span></div>
+          <button class="btn-del" onclick="event.stopPropagation();deleteLabour('${e.id}')" style="padding:3px 7px;font-size:11px">🗑</button>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:4px;flex-wrap:wrap">
+          <span>📤 ${fmtN(e.given)}</span>
+          <span>📥 <b style="color:var(--g)">${fmtN(e.received)}</b></span>
+          <span>💰 <b style="color:var(--r)">${fmtCur(e.charge)}</b></span>
+          ${e.given>0?`<span style="color:var(--pur)">Wastage: ${((e.given-e.received)/e.given*100).toFixed(1)}%</span>`:''}
+        </div>
+        ${e.note?`<div style="color:var(--gray);margin-top:2px">${e.note}</div>`:''}
+      </div>`).join('');
+
+    return `<div class="prof-card">
+      <div class="prof-hdr" onclick="toggleProfile('${p.name}')">
+        <div>
+          <div style="font-weight:800;font-size:15px">👷 ${p.name}</div>
+          <div style="font-size:12px;color:var(--gray);margin-top:2px">${p.entries.length} entries • Total Charge: ${fmtCur(p.totalCharge)}</div>
+        </div>
+        <div style="font-size:12px;color:var(--gray)">▼</div>
+      </div>
+      <div class="prof-body" id="prof-${key}">
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px">Masala-wise Summary:</div>
+        <table class="stk-table" style="margin-bottom:10px"><thead><tr><th>Masala</th><th>Aapyu</th><th>Aavyu</th><th>Charge</th></tr></thead><tbody>${masalaRows||'<tr><td colspan="4" style="color:#bbb">No data</td></tr>'}</tbody></table>
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px">Entry History:</div>
+        ${entryRows}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ──────────────────────────────────────
+// TRUCK / STOCK
+// ──────────────────────────────────────
+function addTruckItem(){
+  const type=document.getElementById('tf-type').value;
+  const qty=parseFloat(document.getElementById('tf-qty').value);
+  const rate=parseFloat(document.getElementById('tf-rate').value)||0;
+  if(!qty||qty<=0){showToast('Quantity nakho!','err');return;}
+  truckItems.push({type,qty,rate,amt:qty*rate});
+  document.getElementById('tf-qty').value='';
+  document.getElementById('tf-rate').value='';
+  renderTruckItems();
+}
+function removeTruckItem(i){truckItems.splice(i,1);renderTruckItems();}
+function renderTruckItems(){
+  const total=truckItems.reduce((s,i)=>s+i.amt,0);
+  document.getElementById('tf-items-list').innerHTML=truckItems.length===0?'':
+    '<div style="background:#fdf0e8;border-radius:8px;padding:8px">'+
+    truckItems.map((i,idx)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:13px">
+      <span>${MASALA[i.type].emoji} ${MASALA[i.type].label}: <b>${fmtN(i.qty)}</b> @ <b>${fmtCur(i.rate)}/Nang</b> = <b style="color:var(--g)">${fmtCur(i.amt)}</b></span>
+      <button class="btn-del" onclick="removeTruckItem(${idx})" style="padding:2px 6px;font-size:11px">✕</button>
+    </div>`).join('')+'</div>';
+  document.getElementById('tf-total-show').textContent=truckItems.length?'Total: '+fmtCur(total):'';
+}
+function saveTruck(){
+  if(!truckItems.length){showToast('Koi masala add karo!','err');return;}
+  const totalAmt=truckItems.reduce((s,i)=>s+i.amt,0);
+  const entry={id:uid(),truck:document.getElementById('tf-truck').value.trim(),date:document.getElementById('tf-date').value||today(),items:[...truckItems],totalAmt,note:document.getElementById('tf-note').value.trim(),createdAt:new Date().toISOString(),by:CURRENT_USER?.name||''};
+  loadDB();DB.trucks.unshift(entry);saveDB();
+  truckItems=[];renderTruckItems();
+  document.getElementById('truck-form').style.display='none';
+  document.querySelector('#tab-stock .btn-sm').textContent='+ Navi Delivery';
+  ['tf-truck','tf-note'].forEach(id=>document.getElementById(id).value='');
+  renderStock();renderDash();showToast('Delivery save thayun ✅');
+}
+function deleteTruck(id){if(!confirm('Delete?'))return;loadDB();DB.trucks=DB.trucks.filter(t=>t.id!==id);saveDB();renderStock();renderDash();showToast('Delete thayun');}
+
+function renderStock(){
+  loadDB();
+  const compStock=getCompleteStock();
+  document.getElementById('complete-stock-cards').innerHTML=`
+    <div class="dash-grid">${Object.entries(MASALA).map(([k,m])=>`
+      <div class="dash-card" style="border-top:3px solid ${m.color}">
+        <div style="font-size:20px">${m.emoji}</div>
+        <div class="dash-num" style="color:${m.color};font-size:clamp(16px,4vw,20px)">${fmtN(compStock[k])}</div>
+        <div class="dash-lbl">${m.label}</div>
+        ${compStock[k]<50?'<div style="font-size:10px;color:var(--r);font-weight:700;margin-top:2px">⚠️ OCHHU</div>':''}
+      </div>`).join('')}
+    </div>`;
+  if(!DB.trucks.length){document.getElementById('truck-list').innerHTML='<div class="empty">Koi delivery entry nathi</div>';return;}
+  document.getElementById('truck-list').innerHTML=DB.trucks.map(t=>`
+    <div class="truck-row">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><span style="font-weight:700">🚚 ${t.truck||'Truck'}</span> <span style="font-size:12px;color:var(--gray)">• ${fmtDate(t.date)}</span></div>
+        <button class="btn-del" onclick="deleteTruck('${t.id}')">🗑</button>
+      </div>
+      ${t.items?t.items.map(i=>`<div style="font-size:13px;margin-top:4px">${MASALA[i.type].emoji} ${MASALA[i.type].label}: <b>${fmtN(i.qty)}</b> @ ${fmtCur(i.rate)}/Nang = <b style="color:var(--g)">${fmtCur(i.amt||0)}</b></div>`).join(''):''}
+      <div style="font-weight:700;font-size:13px;color:var(--g);margin-top:4px">Total: ${fmtCur(t.totalAmt||0)}</div>
+      <div style="font-size:11px;color:var(--gray);margin-top:3px">${t.note||''}${t.by?' • by '+t.by:''}</div>
+    </div>`).join('');
+}
+
+// ──────────────────────────────────────
+// INCOME & EXPENSE
+// ──────────────────────────────────────
+function saveIncome(){
+  const qty=parseFloat(document.getElementById('if-qty').value)||0;
+  const rate=parseFloat(document.getElementById('if-rate').value)||0;
+  const total=parseFloat(document.getElementById('if-total').value)||qty*rate;
+  if(!total){showToast('Amount nakho!','err');return;}
+  loadDB();
+  DB.income.unshift({id:uid(),date:document.getElementById('if-date').value||today(),type:document.getElementById('if-type').value,qty,rate,total,note:document.getElementById('if-note').value.trim(),createdAt:new Date().toISOString(),by:CURRENT_USER?.name||''});
+  saveDB();
+  ['if-qty','if-rate','if-total','if-note'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('inc-form').style.display='none';
+  document.querySelector('#tab-money .btn-sm').textContent='+ Aavak Umero';
+  renderMoney();renderDash();showToast('Aavak save thayun ✅');
+}
+function saveExpense(){
+  const amt=parseFloat(document.getElementById('ef-amt').value);
+  if(!amt||amt<=0){showToast('Amount nakho!','err');return;}
+  loadDB();
+  DB.expenses.unshift({id:uid(),type:document.getElementById('ef-type').value,amt,date:document.getElementById('ef-date').value||today(),desc:document.getElementById('ef-desc').value.trim(),createdAt:new Date().toISOString(),by:CURRENT_USER?.name||''});
+  saveDB();
+  ['ef-amt','ef-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('exp-form').style.display='none';
+  renderMoney();renderDash();showToast('Kharcho save thayun ✅');
+}
+function deleteIncome(id){if(!confirm('Delete?'))return;loadDB();DB.income=DB.income.filter(i=>i.id!==id);saveDB();renderMoney();renderDash();}
+function deleteExpense(id){if(!confirm('Delete?'))return;loadDB();DB.expenses=DB.expenses.filter(e=>e.id!==id);saveDB();renderMoney();renderDash();}
+function setFinPeriod(p,btn){finPeriod=p;document.querySelectorAll('#tab-money .chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');renderMoney();}
+
+function renderMoney(){
+  loadDB();
+  const income=getTotalIncome(finPeriod)+getTotalTruckIncome(finPeriod);
+  const rawCost=getTotalRawCost(finPeriod);
+  const labCost=getTotalLabourCost(finPeriod);
+  const otherExp=getTotalExpense(finPeriod);
+  const totalExp=rawCost+labCost+otherExp;
+  const profit=income-totalExp;
+  document.getElementById('fin-summary').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div style="text-align:center"><div style="font-weight:800;font-size:clamp(16px,4vw,20px);color:var(--g)">${fmtCur(income)}</div><div style="font-size:11px;color:var(--gray)">Total Aavak</div></div>
+      <div style="text-align:center"><div style="font-weight:800;font-size:clamp(16px,4vw,20px);color:var(--r)">${fmtCur(totalExp)}</div><div style="font-size:11px;color:var(--gray)">Total Kharcha</div></div>
+    </div>
+    <div style="height:1px;background:#e0f0e8;margin:8px 0"></div>
+    <div style="font-size:12px;color:var(--gray);margin-bottom:6px">Raw: ${fmtCur(rawCost)} | Labour: ${fmtCur(labCost)} | Bija: ${fmtCur(otherExp)}</div>
+    <div style="text-align:center;background:${profit>=0?'#e8f8f0':'#fee2e2'};border-radius:10px;padding:10px">
+      <div style="font-weight:900;font-size:clamp(20px,5vw,26px);color:${profit>=0?'var(--g)':'var(--r)'}">${profit>=0?'+':''}${fmtCur(profit)}</div>
+      <div style="font-size:12px;color:var(--gray)">Net ${profit>=0?'Profit':'Loss'}</div>
+    </div>`;
+
+  const incFil=filterByPeriod(DB.income,finPeriod);
+  const truckFil=filterByPeriod(DB.trucks,finPeriod);
+  const expFil=filterByPeriod(DB.expenses,finPeriod);
+  let html='';
+  if(incFil.length||truckFil.length){
+    html+='<div class="sec-t" style="margin-top:6px">💵 Aavak History</div>';
+    html+=incFil.map(i=>`<div class="lab-row" style="border-left:3px solid var(--g)">
+      <div style="display:flex;justify-content:space-between">
+        <div><span style="font-weight:700;color:var(--g)">${fmtCur(i.total)}</span> ${i.type!=='all'?setBadge(i.type):''}</div>
+        <button class="btn-del" onclick="deleteIncome('${i.id}')">🗑</button>
+      </div>
+      <div style="font-size:12px;color:var(--gray);margin-top:3px">${fmtDate(i.date)}${i.note?' • '+i.note:''}${i.qty?` • ${fmtN(i.qty)} @ ${fmtCur(i.rate)}/Nang`:''}</div>
+    </div>`).join('');
+    html+=truckFil.map(t=>`<div class="lab-row" style="border-left:3px solid var(--o)">
+      <div><span style="font-weight:700;color:var(--o)">🚚 ${fmtCur(t.totalAmt||0)}</span> <span style="font-size:12px;color:var(--gray)">Truck: ${t.truck||''}</span></div>
+      <div style="font-size:12px;color:var(--gray);margin-top:3px">${fmtDate(t.date)}${t.note?' • '+t.note:''}</div>
+    </div>`).join('');
+  }
+  if(expFil.length){
+    html+='<div class="sec-t" style="margin-top:10px">🧾 Kharcha History</div>';
+    html+=expFil.map(e=>`<div class="exp-row">
+      <div style="display:flex;justify-content:space-between">
+        <div><span style="font-weight:700;color:var(--r)">${fmtCur(e.amt)}</span> <span style="font-size:12px;background:#fee2e2;color:var(--r);border-radius:6px;padding:2px 8px">${e.type}</span></div>
+        <button class="btn-del" onclick="deleteExpense('${e.id}')">🗑</button>
+      </div>
+      <div style="font-size:12px;color:var(--gray);margin-top:3px">${fmtDate(e.date)}${e.desc?' • '+e.desc:''}</div>
+    </div>`).join('');
+  }
+  if(!incFil.length&&!truckFil.length&&!expFil.length)html='<div class="empty">Aa period ma koi entry nathi</div>';
+  document.getElementById('fin-detail').innerHTML=html;
+}
+
+// ──────────────────────────────────────
+// PDF EXPORT
+// ──────────────────────────────────────
+function showExportModal(){
+  document.getElementById('pdf-modal').style.display='flex';
+  document.getElementById('pdf-date').value=today();
+}
+
+function generatePDF(){
+  const dateStr=document.getElementById('pdf-date').value;
+  if(!dateStr){showToast('Date select karo!','err');return;}
+  loadDB();
+  const rawD=filterByDate(DB.raw,dateStr);
+  const labD=filterByDate(DB.labour,dateStr);
+  const truckD=filterByDate(DB.trucks,dateStr);
+  const incD=filterByDate(DB.income,dateStr);
+  const expD=filterByDate(DB.expenses,dateStr);
+  const compStock=getCompleteStock();
+  const rawStock=getRawStock();
+
+  const totalIncome=incD.reduce((s,i)=>s+(i.total||0),0)+truckD.reduce((s,t)=>s+(t.totalAmt||0),0);
+  const totalRawCost=rawD.reduce((s,r)=>s+(r.qty*r.rate),0);
+  const totalLabCost=labD.reduce((s,l)=>s+(l.charge||0),0);
+  const totalOtherExp=expD.reduce((s,e)=>s+(e.amt||0),0);
+  const totalExp=totalRawCost+totalLabCost+totalOtherExp;
+  const profit=totalIncome-totalExp;
+
+  const css=`body{font-family:Arial,sans-serif;font-size:13px;color:#222;margin:20px;}
+    h1{color:#c0392b;font-size:20px;border-bottom:2px solid #c0392b;padding-bottom:6px;margin-bottom:16px;}
+    h2{color:#e67e22;font-size:15px;margin:18px 0 8px;border-left:4px solid #e67e22;padding-left:8px;}
+    table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12px;}
+    th{background:#fdf0e8;color:#c0392b;padding:7px 8px;text-align:left;border:1px solid #f0d0c0;}
+    td{padding:7px 8px;border:1px solid #f0e8e0;}
+    tr:nth-child(even){background:#fffaf7;}
+    .profit{color:#27ae60;font-weight:700;} .loss{color:#c0392b;font-weight:700;}
+    .sum-box{background:#f0f9f0;border:2px solid #27ae60;border-radius:8px;padding:12px;margin:10px 0;font-size:14px;}
+    .sum-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e0f0e8;}
+    .footer{text-align:center;font-size:11px;color:#999;margin-top:20px;border-top:1px solid #eee;padding-top:8px;}
+    @media print{body{margin:10px;}}`;
+
+  const rawRows=rawD.map(r=>`<tr><td>${r.name}</td><td>${r.type}</td><td>${fmtN(r.qty)}</td><td>${fmtCur(r.rate)}/Nang</td><td>${fmtCur(r.qty*r.rate)}</td><td>${r.supplier||''}</td></tr>`).join('');
+  const labRows=labD.map(l=>`<tr><td>${l.name}</td><td>${l.type}</td><td>${fmtN(l.given)}</td><td>${fmtN(l.received)}</td><td>${fmtCur(l.rate)}/Nang</td><td>${fmtCur(l.charge)}</td></tr>`).join('');
+  const truckRows=truckD.map(t=>`<tr><td>${t.truck||'N/A'}</td><td>${t.items?t.items.map(i=>MASALA[i.type].label+': '+fmtN(i.qty)+' @ '+fmtCur(i.rate)).join(', '):''}</td><td>${fmtCur(t.totalAmt||0)}</td><td>${t.note||''}</td></tr>`).join('');
+  const incRows=incD.map(i=>`<tr><td>${i.type}</td><td>${fmtN(i.qty)}</td><td>${fmtCur(i.rate)}/Nang</td><td>${fmtCur(i.total)}</td><td>${i.note||''}</td></tr>`).join('');
+  const expRows=expD.map(e=>`<tr><td>${e.type}</td><td>${fmtCur(e.amt)}</td><td>${e.desc||''}</td></tr>`).join('');
+
+  const stockRows=Object.entries(MASALA).map(([k,m])=>`<tr><td>${m.emoji} ${m.label}</td><td>${fmtN(rawStock[k])}</td><td>${fmtN(compStock[k])}</td></tr>`).join('');
+
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>Umiya Masala — ${fmtDate(dateStr)}</title><style>${css}</style></head><body>
+  <h1>🌶️ Umiya Masala Factory Report</h1>
+  <div style="font-size:13px;color:#666;margin-bottom:16px">Date: <b>${fmtDate(dateStr)}</b> &nbsp;|&nbsp; Generated: ${fmtDate(new Date())}</div>
+
+  <h2>📈 Daily Summary</h2>
+  <div class="sum-box">
+    <div class="sum-row"><span>💰 Total Aavak</span><span class="profit">${fmtCur(totalIncome)}</span></div>
+    <div class="sum-row"><span>🌾 Raw Material Kharcho</span><span class="loss">${fmtCur(totalRawCost)}</span></div>
+    <div class="sum-row"><span>👷 Labour Charge</span><span class="loss">${fmtCur(totalLabCost)}</span></div>
+    <div class="sum-row"><span>🧾 Bija Kharcha</span><span class="loss">${fmtCur(totalOtherExp)}</span></div>
+    <div class="sum-row" style="border:none;font-size:15px;margin-top:6px"><span><b>Net ${profit>=0?'Profit':'Loss'}</b></span><span class="${profit>=0?'profit':'loss'}">${profit>=0?'+':''}${fmtCur(profit)}</span></div>
+  </div>
+
+  <h2>📦 Current Masala Stock</h2>
+  <table><thead><tr><th>Masala</th><th>Raw Stock</th><th>Complete Stock</th></tr></thead><tbody>${stockRows}</tbody></table>
+
+  ${rawD.length?`<h2>🌾 Raw Material Entries</h2>
+  <table><thead><tr><th>Naam</th><th>Type</th><th>Qty</th><th>Rate</th><th>Total</th><th>Supplier</th></tr></thead><tbody>${rawRows}</tbody></table>`:''}
+
+  ${labD.length?`<h2>👷 Labour Processing</h2>
+  <table><thead><tr><th>Labour</th><th>Masala</th><th>Aapyu</th><th>Aavyu</th><th>Rate</th><th>Charge</th></tr></thead><tbody>${labRows}</tbody></table>`:''}
+
+  ${truckD.length?`<h2>🚚 Truck Deliveries</h2>
+  <table><thead><tr><th>Truck No</th><th>Masala Details</th><th>Total Amount</th><th>Note</th></tr></thead><tbody>${truckRows}</tbody></table>`:''}
+
+  ${incD.length?`<h2>💵 Income Entries</h2>
+  <table><thead><tr><th>Type</th><th>Qty</th><th>Rate</th><th>Total</th><th>Note</th></tr></thead><tbody>${incRows}</tbody></table>`:''}
+
+  ${expD.length?`<h2>🧾 Kharcha Entries</h2>
+  <table><thead><tr><th>Type</th><th>Amount</th><th>Description</th></tr></thead><tbody>${expRows}</tbody></table>`:''}
+
+  <div class="footer">Umiya Masala Factory Management System • Generated on ${new Date().toLocaleString('en-IN')}</div>
+  <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`;
+
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='UmiyaMasala_'+dateStr+'.html';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  document.getElementById('pdf-modal').style.display='none';
+  showToast('Report download thayun! Print karo ✅');
+}
+
+// Input event for raw material total
+document.addEventListener('input',function(e){
+  if(e.target.id==='rf-qty'||e.target.id==='rf-rate')calcRawTotal();
+  if(e.target.id==='lf-given'||e.target.id==='lf-rate')calcLabCharge();
+  if(e.target.id==='if-qty'||e.target.id==='if-rate')calcIncTotal();
+});
+
+// ══════════════════════════════════════
+// SECRET CODE SYSTEM
+// ══════════════════════════════════════
+const SECRET_KEY = 'umiya_secret_code_v1';
+const SECRET_SESSION = 'umiya_secret_session_v1';
+
+function getSecretCode(){ return localStorage.getItem(SECRET_KEY)||''; }
+function setSecretCode(c){ localStorage.setItem(SECRET_KEY,c); }
+function isSessionValid(){
+  try{
+    const s=JSON.parse(sessionStorage.getItem(SECRET_SESSION));
+    return s&&s.valid&&(Date.now()-s.time)<(8*60*60*1000); // 8 hour session
+  }catch{return false;}
+}
+function setSession(){ sessionStorage.setItem(SECRET_SESSION,JSON.stringify({valid:true,time:Date.now()})); }
+
+function scMove(el,nxt){
+  el.value=el.value.replace(/\D/g,'');
+  if(el.value&&nxt)document.getElementById(nxt).focus();
+  const f=['sc1','sc2','sc3','sc4'].map(i=>document.getElementById(i).value).join('');
+  if(f.length===4)setTimeout(checkSecretCode,200);
+}
+function scBack(e,el,prev){if(e.key==='Backspace'&&!el.value&&prev)document.getElementById(prev).focus();}
+
+function checkSecretCode(){
+  const entered=['sc1','sc2','sc3','sc4'].map(i=>document.getElementById(i).value).join('');
+  const err=document.getElementById('sc-err');
+  if(entered.length!==4){err.textContent='4 digit nakho!';return;}
+  const saved=getSecretCode();
+  if(!saved){
+    // First time - set the code
+    setSecretCode(entered);
+    setSession();
+    document.getElementById('secret-overlay').classList.add('hidden');
+    showToast('Secret code set thayun: '+entered+' — yaad rakho! 🔐','info');
+    loadDB();const users=getUsers();
+    if(!users.length)showSc('setup');
+    else{renderUserGrid();showSc('user-select');}
+    return;
+  }
+  if(entered===saved){
+    setSession();
+    document.getElementById('secret-overlay').classList.add('hidden');
+    loadDB();const users=getUsers();
+    if(!users.length)showSc('setup');
+    else{renderUserGrid();showSc('user-select');}
+  } else {
+    err.textContent='Galat code! Phir try karo.';
+    ['sc1','sc2','sc3','sc4'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('sc1').focus();
+    // Shake animation
+    const box=document.querySelector('.secret-box');
+    box.style.animation='shake 0.4s';
+    setTimeout(()=>box.style.animation='',500);
+  }
+}
+
+// Override the load event to check secret first
+window.removeEventListener('load', window._origLoad);
+</script>
+<style>
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+</style>
+</body>
+</html>
